@@ -2,13 +2,14 @@
 # Docs: https://developers.cloudflare.com/pages/configuration/headers/
 #
 # The site loads only its own files (no inline scripts/styles, no third-party
-# fonts, scripts, or analytics), so the Content-Security-Policy is strict.
+# fonts or scripts), so the Content-Security-Policy is strict. The only outside
+# domains allowed are Cloudflare Web Analytics, which Cloudflare injects itself.
 # If you ever add something external (e.g. Google Fonts or an analytics
 # script), add its domain to the matching directive below or it will be blocked.
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
