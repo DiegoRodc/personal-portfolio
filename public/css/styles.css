@@ -905,6 +905,31 @@ h2 {
     box-shadow: 0 5px 15px rgba(121, 13, 22, 0.15);
 }
 
+/* Row of buttons (e.g. Live Demo + GitHub) */
+
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.project-buttons .github-button {
+    margin-top: 0;
+}
+
+/* Secondary button: outlined, fills on hover */
+
+.github-button.button-outline {
+    background-color: transparent;
+    color: var(--burgundy);
+}
+
+.github-button.button-outline:hover {
+    background-color: var(--burgundy);
+    color: var(--cream);
+}
+
 
 /* =========================================
    RESPONSIVE PROJECTS PAGE
