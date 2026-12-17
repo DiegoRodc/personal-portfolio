@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Interactive network design for a two-building pharmaceutical campus: trace flows through VLANs, ACLs and an air-gapped lab network, and simulate failover. By Diego Orozco.">
+
+    <title>Enterprise Network Design | Diego Orozco</title>
+
+    <!-- Link previews (LinkedIn, Slack, iMessage, X, etc.) -->
+    <link rel="canonical" href="https://diego-orozco.com/network/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Diego Orozco">
+    <meta property="og:url" content="https://diego-orozco.com/network/">
+    <meta property="og:title" content="Enterprise Network Design | Diego Orozco">
+    <meta property="og:description" content="Interactive network design for a two-building pharmaceutical campus: trace flows through VLANs, ACLs and an air-gapped lab network, and simulate failover. By Diego Orozco.">
+    <meta property="og:image" content="https://diego-orozco.com/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Diego Orozco, Cybersecurity Student at Brigham Young University">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/network.css">
+    <script src="/js/script.js" defer></script>
+
+    <!-- Website Favicons -->
+    <link rel="icon" type="image/x-icon" href="/icons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/android-chrome-512x512.png">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <!-- Logo and Name -->
+    <a href="/" class="logo">
+        <img src="/icons/Logo.png" alt="" class="brand-icon">
+        <span>Diego Orozco</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <!-- Home -->
+        <a href="/" class="nav-item">
+            <img src="/icons/home.png" alt="" class="nav-icon">
+            <span>Home</span>
+        </a>
+
+        <!-- Projects Dropdown -->
+        <div class="dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false">
+                <img src="/icons/portfolio.png" alt="" class="nav-icon">
+                <span>Projects</span>
+                <span class="arrow" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown-menu">
+                <a href="/myprojects/">All Projects</a>
+                <div class="dropdown-divider"></div>
+                <a href="/myprojects/#soc-dashboard">SOC Dashboard</a>
+                <a href="/myprojects/#task-manager">Task Manager</a>
+                <a href="/myprojects/#network-design">Network Design</a>
+                <a href="/myprojects/#cosmo">Flappy Cosmo</a>
+            </div>
+        </div>
+
+        <!-- Research Dropdown -->
+        <div class="dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false">
+                <img src="/icons/search.png" alt="" class="nav-icon">
+                <span>Research</span>
+                <span class="arrow" aria-hidden="true"></span>
+            </button>
+
+            <div class="dropdown-menu">
+                <a href="/research/">All Research</a>
+                <div class="dropdown-divider"></div>
+                <a href="/research/#whatsapp-research">WhatsApp Scam Research</a>
+                <a href="/research/#scam-detection">Scam Detection Development</a>
+            </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <a
+            href="https://www.linkedin.com/in/diego-r-orozco/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="linkedin-link"
+            aria-label="Visit my LinkedIn profile"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76
+                2.24 5 5 5h14c2.76 0 5-2.24
+                5-5v-14c0-2.76-2.24-5-5-5zM8
+                19H5V9h3v10zM6.5 7.73c-.97
+                0-1.75-.79-1.75-1.75s.78-1.75
+                1.75-1.75 1.75.79 1.75
+                1.75-.78 1.75-1.75 1.75zM20
+                19h-3v-4.87c0-1.16-.02-2.65-1.62-2.65
+                -1.62 0-1.87 1.27-1.87
+                2.57V19h-3V9h2.88v1.37h.04c.4-.76
+                1.38-1.56 2.84-1.56 3.04 0
+                3.61 2 3.61 4.6V19z"/>
+            </svg>
+        </a>
+
+    </nav>
+</header>
+
+<main class="network-page">
+
+    <!-- INTRODUCTION -->
+    <section class="network-intro">
+        <a href="/myprojects/#network-design" class="back-link">← Back to projects</a>
+        <span class="network-kicker">Interactive network design</span>
+        <h1>Universal Remedies: Salt Lake City Campus</h1>
+        <p>
+            A secure network for a pharmaceutical company's new campus: an
+            8,000 sq ft office and a 6,000 sq ft laboratory a quarter mile
+            apart. Guests get Internet only, the Operations Lab is physically
+            air-gapped, and every critical link has a backup.
+        </p>
+        <ul class="network-stats">
+            <li><strong>2</strong> buildings</li>
+            <li><strong>15</strong> VLANs</li>
+            <li><strong>6</strong> Wi-Fi 6 APs</li>
+            <li><strong>36</strong> air-gapped drops</li>
+            <li><strong>$62.8k</strong> one-time</li>
+        </ul>
+        <div class="network-links">
+            <a href="https://github.com/DiegoRodc/Enterprise-Network-Design-Security-Project" class="github-button button-outline" target="_blank" rel="noopener noreferrer">Documents on GitHub</a>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DIAGRAM -->
+    <section id="explore" class="network-card">
+        <div class="card-heading">
+            <h2>Explore the network</h2>
+            <p>Click any device or zone for its role and security controls. Pick a flow to trace it, then knock devices offline to watch the failover.</p>
+        </div>
+
+        <div class="flow-controls">
+            <label>From
+                <select id="flow-src"></select>
+            </label>
+            <label>To
+                <select id="flow-dst"></select>
+            </label>
+        </div>
+        <div id="flow-result" class="flow-result" aria-live="polite"></div>
+
+        <div class="explore-grid">
+            <p class="diagram-hint">Swipe sideways to see the whole diagram.</p>
+            <div class="diagram-scroll">
+                <svg id="topology" viewBox="0 0 1000 620" role="group" aria-label="Logical network topology of the Office and Lab buildings"></svg>
+            </div>
+            <aside id="node-panel" class="node-panel" aria-live="polite">
+                <p>Turn on JavaScript to explore the diagram.</p>
+            </aside>
+        </div>
+
+        <div class="fail-controls">
+            <span class="fail-title">Simulate a failure:</span>
+            <button type="button" data-fail="ispA" aria-pressed="false">ISP A outage</button>
+            <button type="button" data-fail="fwO" aria-pressed="false">Office firewall down</button>
+            <button type="button" data-fail="gwO1" aria-pressed="false">Office gateway 1 down</button>
+            <button type="button" data-fail="fiber1" aria-pressed="false">Fiber 1 cut</button>
+            <button type="button" data-fail="ispB" aria-pressed="false">ISP B outage</button>
+            <button type="button" id="fail-reset" class="fail-reset">Restore all</button>
+        </div>
+
+        <ul class="legend">
+            <li><span class="swatch kind-trusted"></span>Internal users</li>
+            <li><span class="swatch kind-it"></span>IT</li>
+            <li><span class="swatch kind-mgmt"></span>Management</li>
+            <li><span class="swatch kind-guest"></span>Guest (Internet only)</li>
+            <li><span class="swatch kind-isolated"></span>Isolated (no network)</li>
+            <li><span class="swatch-line"></span>Fiber</li>
+            <li><span class="swatch-line swatch-vpn"></span>IPsec VPN</li>
+        </ul>
+    </section>
+
+    <!-- POLICY MATRIX -->
+    <section class="network-card">
+        <div class="card-heading">
+            <h2>Who can talk to whom</h2>
+            <p>The access policy enforced by the gateways' ACLs and the edge firewalls. Default deny: anything not listed is blocked. Click a cell to trace it on the diagram.</p>
+        </div>
+        <div class="table-scroll">
+            <table id="policy-matrix" class="policy-matrix"></table>
+        </div>
+    </section>
+
+    <!-- ADDRESSING -->
+    <section class="network-card">
+        <div class="card-heading">
+            <h2>VLANs and addressing</h2>
+            <p>
+                Private <code>172.16.0.0/16</code> space, one <code>/24</code> per VLAN (room for well over
+                50% growth), and <code>/30</code> point-to-point links. The buildings are joined by routed
+                links, so shared VLANs keep the same ID and Wi-Fi name in both buildings but get their own
+                subnet in each. Gateways: <code>.1</code> virtual (VRRP), <code>.2</code> gateway 1,
+                <code>.3</code> gateway 2.
+            </p>
+        </div>
+        <div class="table-scroll">
+            <table class="vlan-table">
+                <thead>
+                    <tr><th scope="col">VLAN</th><th scope="col">Name</th><th scope="col">Who</th><th scope="col">Subnet</th><th scope="col">Access</th></tr>
+                </thead>
+                <tbody>
+                    <tr class="group-row"><th colspan="5" scope="rowgroup">Office</th></tr>
+                    <tr><td>10</td><td>OFFICE-ADMIN</td><td>Regional Manager, Assistant, 3 Secretaries</td><td>172.16.10.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>20</td><td>OFFICE-MKTG</td><td>Marketing and Sales (7)</td><td>172.16.20.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>30</td><td>OFFICE-IT</td><td>IT staff (2)</td><td>172.16.30.0/24</td><td>All internal + Management</td></tr>
+                    <tr><td>40</td><td>OFFICE-HR-ACCT</td><td>HR, Accounting</td><td>172.16.40.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>50</td><td>OFFICE-TRAINING</td><td>Training staff (4)</td><td>172.16.50.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>60</td><td>OFFICE-DOCTOR</td><td>Doctor</td><td>172.16.60.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>70</td><td>OFFICE-CLASS</td><td>Training classroom (wired)</td><td>172.16.70.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>80</td><td>OFFICE-CONF</td><td>Conference room (screen, phone)</td><td>172.16.80.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr class="group-row"><th colspan="5" scope="rowgroup">Laboratory</th></tr>
+                    <tr><td>110</td><td>PHARM-ADMIN</td><td>Director, Pharmacist, Technician</td><td>172.16.110.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr><td>120</td><td>PHARM-INTERNAL</td><td>Internal drops: Control, Analytical, Conference</td><td>172.16.120.0/24</td><td>Internet, HQ, NAS</td></tr>
+                    <tr class="row-isolated"><td>200</td><td>PHARM-OPLAB-ISOLATED</td><td>Ops Lab equipment (36 drops, own switch)</td><td>172.16.200.0/24</td><td>Nothing: no gateway</td></tr>
+                    <tr class="group-row"><th colspan="5" scope="rowgroup">Both buildings (Office / Lab subnet)</th></tr>
+                    <tr><td>90</td><td>NET-MGMT</td><td>Switches, APs, gateways, firewalls, UPS</td><td>172.16.90.0/24 · 172.16.91.0/24</td><td>From IT VLAN only</td></tr>
+                    <tr><td>100</td><td>INTERNAL-WIFI</td><td>Employee Wi-Fi (WPA3-Enterprise)</td><td>172.16.100.0/24 · 172.16.101.0/24</td><td>Same as wired desks</td></tr>
+                    <tr><td>150</td><td>SERVICES</td><td>NAS, Wi-Fi controller, log forwarder</td><td>172.16.150.0/24 · 172.16.151.0/24</td><td>From internal VLANs</td></tr>
+                    <tr class="row-guest"><td>190</td><td>GUEST-WIFI</td><td>Visitors in the classroom and conference room</td><td>172.16.190.0/24 · 172.16.191.0/24</td><td>Internet only</td></tr>
+                    <tr class="group-row"><th colspan="5" scope="rowgroup">Point-to-point (fiber between buildings)</th></tr>
+                    <tr><td>–</td><td>FIBER-1</td><td>Office gateway 1 ↔ Lab gateway 1</td><td>172.16.254.0/30</td><td>.1 Office · .2 Lab</td></tr>
+                    <tr><td>–</td><td>FIBER-2</td><td>Office gateway 2 ↔ Lab gateway 2</td><td>172.16.254.4/30</td><td>.5 Office · .6 Lab</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FLOOR PLANS -->
+    <section class="network-card">
+        <div class="card-heading">
+            <h2>Floor plans and Wi-Fi coverage</h2>
+            <p>Where each access point sits, which rooms it covers, and how the Lab's 46 required drops split between the isolated and internal networks. Click a plan to open it full size.</p>
+        </div>
+        <div class="floor-plans">
+            <figure>
+                <a href="/images/network/office-floor-plan.jpg" target="_blank" rel="noopener">
+                    <img src="/images/network/office-floor-plan.jpg" alt="Office building floor plan showing four access point coverage zones and room assignments" loading="lazy" width="1800" height="976">
+                </a>
+                <figcaption>Office: 4 APs, one per quadrant; the classroom seats 30.</figcaption>
+            </figure>
+            <figure>
+                <a href="/images/network/lab-floor-plan.jpg" target="_blank" rel="noopener">
+                    <img src="/images/network/lab-floor-plan.jpg" alt="Laboratory floor plan showing two access points and the network drops for the Ops Lab and internal networks" loading="lazy" width="1800" height="901">
+                </a>
+                <figcaption>Lab: 36 isolated Ops Lab drops (purple) and 10 internal drops (teal).</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- SECURITY CONTROLS -->
+    <section class="network-card">
+        <div class="card-heading">
+            <h2>Security controls</h2>
+            <p>Zero Trust in practice: no device is trusted because of where it plugs in. Every flow has to be allowed by policy, and everything is logged.</p>
+        </div>
+        <div class="controls-grid">
+            <article>
+                <h3>Segmentation</h3>
+                <p>15 VLANs. Users reach services, not each other's PCs, so malware on one laptop can't spread across departments.</p>
+            </article>
+            <article>
+                <h3>Air-gapped Ops Lab</h3>
+                <p>Lab equipment sits on its own switch with no uplink. Isolation is physical, so no single misconfiguration can expose it.</p>
+            </article>
+            <article>
+                <h3>Guest isolation</h3>
+                <p>Guests get Internet only. ACLs deny every private and HQ address, and client isolation keeps guests from reaching each other.</p>
+            </article>
+            <article>
+                <h3>Protected management</h3>
+                <p>Device admin pages live on VLAN 90, reachable only from IT over SSH and HTTPS. Telnet, HTTP and old SNMP are off.</p>
+            </article>
+            <article>
+                <h3>Encrypted links to HQ</h3>
+                <p>Site-to-site IPsec (IKEv2, AES-256-GCM) from both firewalls to Chicago, the regional offices and the cloud.</p>
+            </article>
+            <article>
+                <h3>Wireless</h3>
+                <p>Corporate Wi-Fi uses WPA3-Enterprise with 802.1X, so each employee signs in with their own account. Guest Wi-Fi uses WPA3.</p>
+            </article>
+            <article>
+                <h3>Switch hardening</h3>
+                <p>DHCP snooping, Dynamic ARP Inspection, port security and BPDU guard. Unused ports are shut down.</p>
+            </article>
+            <article>
+                <h3>Monitoring</h3>
+                <p>Firewalls, gateways and servers log to Splunk for alerting and investigation. The firewalls run Suricata IDS/IPS.</p>
+            </article>
+            <article>
+                <h3>Secure protocols</h3>
+                <p>HTTPS only; mail over SMTP submission with TLS (587) and IMAPS (993), with SPF, DKIM and DMARC. No plaintext POP3.</p>
+            </article>
+            <article>
+                <h3>High availability</h3>
+                <p>Two ISPs, two edge firewalls, VRRP gateway pairs in each building, two fiber links, and a UPS in each network room.</p>
+            </article>
+            <article>
+                <h3>Backups (3-2-1)</h3>
+                <p>RAID 6 NAS in the Office, a replica in the Lab, and an encrypted offsite copy. Immutable snapshots resist ransomware.</p>
+            </article>
+            <article>
+                <h3>Physical security</h3>
+                <p>Locked network rooms and lockable racks. Ops Lab jacks and patch panels are color-coded purple to prevent mis-patching.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section class="network-card">
+        <div class="card-heading">
+            <h2>Hardware and budget</h2>
+            <p>Full itemized bill of materials, with part numbers, sources and labor hours, is <a href="https://github.com/DiegoRodc/Enterprise-Network-Design-Security-Project/blob/main/Bill%20of%20Materials/Bill%20of%20Materials.csv" target="_blank" rel="noopener noreferrer">on GitHub</a>.</p>
+        </div>
+        <div class="budget-grid">
+            <div class="budget-total">
+                <span>One-time</span>
+                <strong>$62,776</strong>
+                <small>$38,526 equipment + $24,250 labor (242.5 h)</small>
+            </div>
+            <div class="budget-total">
+                <span>Monthly</span>
+                <strong>$2,500</strong>
+                <small>Two dedicated Internet circuits</small>
+            </div>
+        </div>
+        <ul class="hardware-list">
+            <li><strong>Edge:</strong> Netgate 8300 (Office) and Netgate 6100 (Lab), pfSense+</li>
+            <li><strong>Routing:</strong> 4 × Cisco ISR 4321, two VRRP pairs</li>
+            <li><strong>Switching:</strong> 4 × 24-port PoE, 1 × 48-port for the isolated Ops Lab</li>
+            <li><strong>Backbone:</strong> 12-strand single-mode fiber, ~1,400 ft, 1000BASE-LX optics</li>
+            <li><strong>Wireless:</strong> 6 × TP-Link EAP610 Wi-Fi 6, Omada controller</li>
+            <li><strong>Storage:</strong> 2 × QNAP TS-464U with 4 × 8 TB each, RAID 6</li>
+            <li><strong>Voice:</strong> 22 × Polycom VVX150 phones</li>
+            <li><strong>Power:</strong> 2 × APC Smart-UPS 2200VA rackmount</li>
+        </ul>
+    </section>
+
+</main>
+
+<script src="/js/network.js" defer></script>
+
+</body>
+</html>
