@@ -10,7 +10,7 @@ export const githubIcon = '<svg class="ico ico-fill" viewBox="0 0 24 24" aria-hi
 const SITE = "https://diego-orozco.com";
 
 // <head> for every page. `path` is the page's URL path, used for canonical and link previews.
-export const head = ({ title, description, path, js = [], ogTitle }) => `<!DOCTYPE html>
+export const head = ({ title, description, path, js = [], css = [], ogTitle }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -37,7 +37,8 @@ export const head = ({ title, description, path, js = [], ogTitle }) => `<!DOCTY
     <script src="/js/theme.js"></script>
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/site.css">${css.map(s => `
+    <link rel="stylesheet" href="${s}">`).join("")}
     <script src="/js/site.js" defer></script>${js.map(s => `
     <script src="${s}" defer></script>`).join("")}
 

@@ -2,7 +2,7 @@
 import { esc, ext, arrow, arrowUpRight, download, githubIcon, head } from "./html.mjs";
 
 const base = "/";
-const pageHead = (title, description, path, js = [], ogTitle) => head({ title, description, path, js, ogTitle });
+const pageHead = (title, description, path, js = [], ogTitle, css = []) => head({ title, description, path, js, ogTitle, css });
 
 // Each project's own page lives at /myprojects/<name>/
 const PAGE = { soc: "soc-dashboard", tasks: "task-manager", network: "network-design", cosmo: "flappy-cosmo" };
@@ -327,6 +327,31 @@ ${header(person, projects)}
         <p class="rp-next" data-reveal>${esc(d.next)}</p>
         <ul class="tags" data-reveal>${d.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     </section>
+</main>
+${tail(person, projects)}`;
+}
+
+// Interactive network design (/network/). The diagram, tables and their script (js/network.js)
+// come from src/network-body.html and public/css/network.css; this wraps them in the site design.
+export function network({ person, projects }, body) {
+    const stats = [["2", "buildings"], ["15", "VLANs"], ["6", "Wi-Fi 6 APs"], ["36", "air-gapped drops"], ["$62.8k", "one-time"]];
+    const repo = "https://github.com/DiegoRodc/Enterprise-Network-Design-Security-Project";
+    return `${pageHead("Enterprise Network Design | Diego Orozco", "Interactive network design for a two-building pharmaceutical campus: trace flows through VLANs, ACLs and an air-gapped lab network, and simulate failover. By Diego Orozco.", "/network/", ["/js/network.js"], undefined, ["/css/network.css"])}
+<body class="detail">
+${header(person, projects)}
+<main id="main" class="network-page">
+    <section class="detail-hero network-hero">
+        <a class="back" href="/myprojects/network-design/">← About this project</a>
+        <p class="eyebrow">Interactive network design</p>
+        <h1 class="detail-title">Universal Remedies: Salt Lake City Campus</h1>
+        <p class="detail-hook enter d2">A secure network for a pharmaceutical company's new campus: an 8,000 sq ft office and a 6,000 sq ft laboratory a quarter mile apart. Guests get Internet only, the Operations Lab is physically air-gapped, and every critical link has a backup.</p>
+        <ul class="net-stats enter d2">${stats.map(([n, l]) => `<li><b>${n}</b>${l}</li>`).join("")}</ul>
+        <div class="card-actions enter d3">
+            <a class="pill pill-solid" href="#explore">Explore the network${arrow}</a>
+            <a class="pill pill-ghost" href="${repo}" ${ext}>${githubIcon}Documents on GitHub</a>
+        </div>
+    </section>
+${body}
 </main>
 ${tail(person, projects)}`;
 }

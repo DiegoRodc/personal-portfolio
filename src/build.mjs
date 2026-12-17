@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as data from "./data.mjs";
-import { home, detail, research, projectPath } from "./templates.mjs";
+import { home, detail, research, network, projectPath } from "./templates.mjs";
 
 const src = dirname(fileURLToPath(import.meta.url));
 const out = join(src, "..", "public");
@@ -20,6 +20,7 @@ const read = name => readFileSync(join(src, name), "utf8");
 write("index.html", home(data));
 for (const p of data.projects) write(projectPath(p) + "index.html", detail(p, data));
 write("research/index.html", research(data));
+write("network/index.html", network(data, read("network-body.html")));
 
 // The old project list now lives on the home page. _redirects sends a 301;
 // this page is the fallback if redirects are ever unavailable.
