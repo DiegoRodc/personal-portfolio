@@ -41,4 +41,3 @@ write("myprojects/index.html", `<!DOCTYPE html>
 write("css/site.css", read("site.css"));
 write("js/theme.js", read("theme.js"));
 write("js/site.js", read("core.js") + "\n" + read("main.js"));
-write("js/soc-feed.js", read("soc-feed.js"));

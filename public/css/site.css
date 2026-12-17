@@ -269,17 +269,6 @@ section { position: relative; }
     @keyframes media-in { from { clip-path: inset(12% 6% 12% 6% round 28px); } to { clip-path: inset(0 round 20px); } }
 }
 
-/* Terminal on the SOC card (from Proposal A): its own panel under the screenshot */
-.card-visual { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; min-height: 0; }
-.term { border-radius: 14px; background: #0A0E13; color: #8B98A8; box-shadow: 0 0 0 1px rgba(230, 237, 243, .1), 0 30px 80px -30px rgba(0, 0, 0, .6); overflow: hidden; }
-.term-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(230, 237, 243, .1); font: 400 .75rem/1 ui-monospace, "Cascadia Code", Consolas, monospace; }
-.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #161E29; }
-.term-bar span { margin-left: 8px; }
-.term-bar em { font-style: normal; color: #FFB454; }
-.term-body { margin: 0; height: calc(7 * 1.7em + 24px); padding: 12px 16px; overflow: hidden; font: 400 .76rem/1.7 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre; }
-.term-body .c { color: #5EF2B5; }
-.term-body .w { color: #FFB454; }
-.term-body .k { color: #E6EDF3; }
 
 /* Research band: burgundy and rose on dark (no yellow) */
 .research { background: var(--dark); color: var(--dark-ink); border-radius: 40px 40px 0 0; margin-top: 10vh; }
@@ -459,14 +448,9 @@ main.network-page .controls-grid article, main.network-page .budget-total { bord
     .hero-photo { top: 92px; right: var(--pad); width: 44vw; }
     .stats { grid-template-columns: 1fr; }
     .band { rotate: 0deg; margin-inline: 0; }
-    .term-body { font-size: .62rem; padding: 10px 12px; }
 }
 
-/* Short desktop screens: cards scroll normally instead of stacking */
-@media (min-width: 901px) and (max-height: 700px) {
-    .stack-card { position: relative; top: 0; }
-    .card-inner { height: auto; min-height: 560px; }
-}
+.card-visual { display: grid; min-height: 0; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

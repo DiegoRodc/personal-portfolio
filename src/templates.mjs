@@ -96,7 +96,7 @@ const projectButtons = p => `
 
 export function home({ person, stats, projects, research, experience, education, skillGroups, hobbies }) {
     const [t1, t2, t3, t4, t5] = person.tagline;
-    return `${pageHead("Diego Orozco | Cybersecurity Portfolio", person.intro, "/", ["/js/soc-feed.js"])}
+    return `${pageHead("Diego Orozco | Cybersecurity Portfolio", person.intro, "/")}
 <body>
 ${header(person, projects)}
 <main id="main">
@@ -169,11 +169,7 @@ ${header(person, projects)}
                     <div class="card-visual">
                         <a class="card-media" href="${projectPath(p)}" data-cursor="View" tabindex="-1" aria-hidden="true">
                             <img src="${p.image}" alt="" width="${p.w}" height="${p.h}" loading="lazy" class="vt-${p.slug}${p.w / p.h > 1.8 ? " is-wide" : ""}">
-                        </a>${p.slug === "soc" ? `
-                        <div class="term" role="img" aria-label="Terminal streaming simulated detections">
-                            <div class="term-bar"><i></i><i></i><i></i><span>detect --watch <em>(simulated)</em></span></div>
-                            <pre class="term-body" aria-hidden="true"></pre>
-                        </div>` : ""}
+                        </a>
                     </div>
                 </article>
             </li>`).join("")}
