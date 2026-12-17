@@ -811,6 +811,143 @@ h2 {
 }
 
 
+/* Expandable project images */
+
+.image-expand {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+}
+
+.expand-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: rgba(121, 13, 22, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.expand-hint svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.image-expand:hover .expand-hint,
+.image-expand:focus-visible .expand-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.image-expand:focus-visible {
+    outline: 3px solid var(--burgundy);
+    outline-offset: 3px;
+}
+
+/* Touch screens have no hover, so the hint always shows */
+@media (hover: none) {
+    .expand-hint {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Full-screen viewer */
+
+html.lightbox-open {
+    overflow: hidden;
+}
+
+.lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: rgba(15, 8, 9, 0.94);
+}
+
+.lightbox::backdrop {
+    background-color: rgba(15, 8, 9, 0.5);
+}
+
+.lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 64px 4vw 24px;
+}
+
+.lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 140px);
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    background-color: #fff;
+}
+
+.lightbox figcaption {
+    max-width: 900px;
+    color: #f1e9e0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    z-index: 1;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    background-color: var(--cream);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+    background-color: #fff;
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+
 /* Project text */
 
 .project-category {
@@ -1476,7 +1613,7 @@ h2 {
 }
 
 .project-featured .project-image {
-    aspect-ratio: 1540 / 750;
+    aspect-ratio: 2892 / 1412;
     background-color: #0d0a14;
 }
 
