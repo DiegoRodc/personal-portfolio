@@ -1602,23 +1602,3 @@ html.lightbox-open {
     }
 }
 
-
-/* =========================================
-   FEATURED PROJECT (full-width screenshot)
-========================================= */
-
-.project-featured .project-content {
-    grid-template-columns: 1fr;
-    gap: 30px;
-}
-
-.project-featured .project-image {
-    aspect-ratio: 2892 / 1412;
-    background-color: #0d0a14;
-}
-
-.project-featured .project-image a {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
